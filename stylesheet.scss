@@ -1,0 +1,289 @@
+/* variables */
+
+$font-body: Quando;
+$font-heading: 'Josefin Sans', sans-serif;
+
+$text-color: #787878;
+$heading-color: #111111;
+$primary-color: #324360;
+$accent-color: #35c4ce;
+$footer-bg: #eaf2ff;
+$footer-text: #989898;
+
+$transition-fast: .20s;
+$transition-slow: .35s;
+
+
+/*maxims */
+
+@mixin transition($time) {
+  transition: all $time ease;
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* style */
+
+body {
+  font-family: $font-body;
+  font-size: 15px;
+  color: $text-color;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+p {
+  margin-bottom: 25px;
+  line-height: 1.6em;
+}
+
+a {
+  font-weight: 400;
+  text-decoration: none;
+  color: $heading-color;
+  @include transition($transition-fast);
+
+  &:hover {
+    color: #999999;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 25px;
+  margin-bottom: 20px;
+  font-family: $font-heading;
+  font-weight: 400;
+  line-height: 1.3em;
+  word-wrap: break-word;
+  color: $heading-color;
+}
+
+h1 { font-size: 37px; }
+h2 { font-size: 31px; }
+h3 { font-size: 26px; }
+h4 { font-size: 21px; }
+h5 { font-size: 18px; }
+h6 { font-size: 15px; }
+
+
+.container {
+  width: 94%;
+  margin: 0 auto;
+}
+
+
+/* header + nav */
+
+header {
+  font-family: $font-heading;
+
+  nav {
+    ul {
+      display: none;
+    }
+  }
+}
+
+.top-logo {
+  width: 200px;
+  margin: 20px auto 40px;
+}
+
+
+/* Post */
+
+article {
+  margin-bottom: 50px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.image-part {
+  margin-bottom: 10px;
+}
+
+.post-title {
+  margin-top: 0;
+
+  a {
+    color: $primary-color;
+    text-transform: uppercase;
+    font-size: 26px;
+    font-weight: 900;
+    margin: 15px 0;
+    line-height: 1.3em;
+    @include transition(.3s);
+
+    &:hover {
+      color: $accent-color;
+    }
+  }
+}
+
+
+/* Footer Nested*/
+
+footer {
+  padding: 30px 0;
+  text-align: center;
+  background: $footer-bg;
+  color: $footer-text;
+
+  a {
+    color: $footer-text;
+
+    &:hover {
+      color: $heading-color;
+    }
+  }
+}
+
+.footer-logo {
+  width: 200px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.footer-social-links {
+  padding: 20px 0;
+  line-height: 2em;
+
+  a {
+    margin: 0 10px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    span {
+      display: none;
+    }
+  }
+}
+
+#footer-copyright {
+  padding: 20px 0;
+  font-size: 12px;
+  color: $footer-text;
+}
+
+
+/* Media Query Nested */
+
+@media only screen and (min-width: 650px) {
+
+  .container {
+    width: 90%;
+  }
+
+  header {
+    nav {
+      max-width: 1170px;
+      margin: 0 auto;
+      @include flex-center;
+      height: 60px;
+
+      ul {
+        display: flex;
+
+        li {
+          margin: 0 15px;
+          position: relative;
+          line-height: 24px;
+
+          a {
+            font-family: $font-heading;
+            color: $primary-color;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 900;
+
+            &:hover {
+              color: $accent-color;
+            }
+          }
+
+          &:hover {
+            ul {
+              visibility: visible;
+              opacity: 1;
+            }
+          }
+
+          ul {
+            visibility: hidden;
+            opacity: 0;
+            display: block;
+            position: absolute;
+            z-index: 9999;
+            left: 0;
+            background: #f0f0f0;
+            @include transition(.2s);
+
+            li {
+              border-top: 1px solid #e9e9e9;
+
+              a {
+                display: block;
+                color: $heading-color;
+                min-width: 175px;
+                padding: 20px 10px;
+                letter-spacing: 1px;
+
+                &:hover {
+                  background: #ffffff;
+                  color: #000;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  article {
+    display: flex;
+
+    .image-part {
+      flex: 1;
+      overflow: hidden;
+
+      img {
+        transition: transform 3.5s ease-in-out;
+
+        &:hover {
+          transform: scale(1.5);
+        }
+      }
+    }
+
+    .content-part {
+      flex: 1;
+      padding-left: 50px;
+    }
+  }
+
+  .footer-social-links {
+    a {
+      margin: 0 28px;
+
+      i {
+        margin-right: 5px;
+      }
+
+      span {
+        display: inline;
+        font-size: 11px;
+      }
+    }
+  }
+}
